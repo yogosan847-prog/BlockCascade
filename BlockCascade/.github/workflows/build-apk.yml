@@ -1,0 +1,38 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      # This repo doesn't include the gradle-wrapper.jar binary, so we
+      # (re)generate a wrapper pinned to a known-compatible Gradle version
+      # using the runner's pre-installed Gradle, then use that wrapper
+      # for the actual build.
+      - name: Generate pinned Gradle wrapper
+        run: gradle wrapper --gradle-version 8.9
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: block-cascade-debug-apk
+          path: app/build/outputs/apk/debug/*.apk

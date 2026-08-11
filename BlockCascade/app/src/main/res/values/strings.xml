@@ -1,8 +1,0 @@
-<resources>
-    <string name="app_name">Block Cascade</string>
-    <string name="new_game">New Game</string>
-    <string name="undo">Undo</string>
-    <string name="hint">Hint</string>
-    <string name="game_over_title">Game Over</string>
-    <string name="play_again">Play Again</string>
-</resources>
